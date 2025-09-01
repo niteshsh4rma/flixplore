@@ -24,8 +24,6 @@ The application is built with a clean and scalable **MVVM (Model-View-ViewModel)
 
 * **Retrofit:** A type-safe HTTP client for making REST API calls to TMDB.
 
-* **SQFlite:** A SQLite plugin for Flutter to handle the local database, enabling the offline-first functionality.
-
 * **Provider:** A state management solution to handle the application's state and pass data efficiently between widgets.
 
 * **GetIt:** A simple service locator for easy dependency injection.
@@ -49,14 +47,14 @@ Follow these steps to set up and run the project on your local machine.
 1.  Clone the repository:
 
     ```
-    git clone [your-repo-link]
-    cd movies_app
+    git clone [https://github.com/niteshsh4rma/flixplore]
+    cd flixplore
     ```
 
-2.  Open the `lib/constants.dart` file and replace the placeholder with your TMDB API key:
+2.  Create and Open the `.env` file and replace the placeholders in `.env.example`:
 
     ```
-    static const String tmdbApiKey = 'YOUR_TMDB_API_KEY_HERE';
+    TMDB_API_KEY = 'YOUR_TMDB_API_KEY_HERE';
     ```
 
 3.  Install the required packages:
@@ -76,5 +74,3 @@ Follow these steps to set up and run the project on your local machine.
     ```
     flutter run
     ```
-
-### Project Structure
