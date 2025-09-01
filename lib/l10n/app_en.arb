@@ -3,5 +3,33 @@
     "appName": "Flixplore",
     "@appName": {
         "description": "The name of the application"
+    },
+    "addedToFavorites": "Added to Favorites",
+    "@addedToFavorites": {
+        "description": "Displayed when a movie is added to the favorites list"
+    },
+    "removedFromFavorites": "Removed from Favorites",
+    "@removedFromFavorites": {
+        "description": "Displayed when a movie is removed from the favorites list"
+    },
+    "watchNow": "Watch Now",
+    "@watchNow": {
+        "description": "Displayed when the user is prompted to watch a movie"
+    },
+    "nowPlaying": "Now Playing",
+    "@nowPlaying": {
+        "description": "Displayed when a movie is currently playing"
+    },
+    "trending": "Trending",
+    "@trending": {
+        "description": "Displayed when movies are trending"
+    },
+    "favorites": "Favorites",
+    "@favorites": {
+        "description": "Displayed when the user views their list of favorite movies"
+    },
+    "noDescriptionAvailable": "No description available",
+    "@noDescriptionAvailable": {
+        "description": "Displayed when a movie has no description"
     }
 }

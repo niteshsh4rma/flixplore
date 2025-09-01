@@ -1,4 +1,8 @@
+import 'package:flixplore/core/di/di.dart';
 import 'package:flixplore/core/routing/app_routes.dart';
+import 'package:flixplore/domain/use_cases/get_movies_from_search_use_case.dart';
+import 'package:flixplore/presentation/search/bloc/search_bloc.dart';
+import 'package:flixplore/presentation/search/widgets/movie_search_delegate.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -30,13 +34,26 @@ class _DashboardScreenState extends State<DashboardScreen> {
               GoRouter.of(context).pushReplacementNamed(HomeRoute.name);
               break;
             case 1:
-              GoRouter.of(context).pushReplacementNamed(SearchRoute.name);
+              final SearchBloc searchBloc = SearchBloc(
+                getMoviesFromSearchUseCase: Di.injector<GetMoviesFromSearchUseCase>(),
+              );
+              showSearch(
+                context: context,
+                delegate: MovieSearchDelegate(searchBloc: searchBloc),
+              ).then(
+                (movie) {
+                  searchBloc.close();
+                  if (context.mounted && movie != null) {
+                    GoRouter.of(context).pushNamed(
+                      DetailsRoute.name,
+                      pathParameters: {'id': movie.id.toString()},
+                    );
+                  }
+                },
+              );
               break;
             case 2:
               GoRouter.of(context).pushReplacementNamed(FavoritesRoute.name);
-              break;
-            case 3:
-              GoRouter.of(context).pushReplacementNamed(SettingsRoute.name);
               break;
           }
         },
@@ -53,10 +70,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
             icon: Icon(Icons.favorite),
             label: "Favorites",
           ),
-          NavigationDestination(
-            icon: Icon(Icons.settings),
-            label: "Settings",
-          ),
         ],
       ),
       body: widget.child,
@@ -66,12 +79,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   int _getSelectedIndex(String route) {
     if (route == HomeRoute.path) {
       return HomeRoute.index;
-    } else if (route == SearchRoute.path) {
-      return SearchRoute.index;
     } else if (route == FavoritesRoute.path) {
       return FavoritesRoute.index;
-    } else if (route == SettingsRoute.path) {
-      return SettingsRoute.index;
     } else {
       return HomeRoute.index;
     }

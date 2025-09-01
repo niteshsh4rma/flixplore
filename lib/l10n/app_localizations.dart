@@ -99,6 +99,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flixplore'**
   String get appName;
+
+  /// Displayed when a movie is added to the favorites list
+  ///
+  /// In en, this message translates to:
+  /// **'Added to Favorites'**
+  String get addedToFavorites;
+
+  /// Displayed when a movie is removed from the favorites list
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from Favorites'**
+  String get removedFromFavorites;
+
+  /// Displayed when the user is prompted to watch a movie
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Now'**
+  String get watchNow;
+
+  /// Displayed when a movie is currently playing
+  ///
+  /// In en, this message translates to:
+  /// **'Now Playing'**
+  String get nowPlaying;
+
+  /// Displayed when movies are trending
+  ///
+  /// In en, this message translates to:
+  /// **'Trending'**
+  String get trending;
+
+  /// Displayed when the user views their list of favorite movies
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// Displayed when a movie has no description
+  ///
+  /// In en, this message translates to:
+  /// **'No description available'**
+  String get noDescriptionAvailable;
 }
 
 class _AppLocalizationsDelegate
